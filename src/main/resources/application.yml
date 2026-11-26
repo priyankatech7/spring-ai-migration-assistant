@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: migration-assistant
+  threads:
+    virtual:
+      enabled: true
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:not-set}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.1
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+app:
+  # Folder the API may read from. Projects and files in requests are relative to it.
+  workspace-root: .
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
